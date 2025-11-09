@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12digits - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="assets/logo.webp" alt="12digits logo">
+    </div>
+
+    <!-- Hamburger button -->
+    <div class="hamburger" onclick="toggleHamburger()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="patterns.html">Patterns</a></li>
+    </ul>
+
+    <!-- Settings icon -->
+    <div class="settings-icon" onclick="toggleSettings()">
+      ⚙️
+    </div>
+  </nav>
+</header>
+
+
+  <main class="dashboard-main">
+    <h1>Dashboard</h1>
+
+    <section class="add-investment">
+      <h2>Add Investment</h2>
+      <input type="text" id="investment-name" placeholder="Investment Name">
+      <input type="number" id="investment-amount" placeholder="Amount ($)">
+      <button onclick="addInvestment()">Add Investment</button>
+    </section>
+
+    <section class="investment-list-section">
+      <h2>Your Investments</h2>
+      <ul id="investment-list" class="investment-list"></ul>
+    </section>
+
+    <section class="export-import">
+  <h2>Backup / Restore Data</h2>
+
+  <!-- Export Buttons -->
+  <button onclick="exportInvestments()">Export Investments</button>
+  <button onclick="exportLessons()">Export Lessons</button>
+
+  <!-- Import Investments -->
+  <input type="file" id="import-investments-file" accept=".json">
+  <button onclick="importInvestments()">Import Investments</button>
+
+  <!-- Import Lessons -->
+  <input type="file" id="import-lessons-file" accept=".json">
+  <button onclick="importLessons()">Import Lessons</button>
+</section>
+
+  </main>
+
+  <div id="settings-panel">
+  <h3>Settings</h3>
+  
+  <div class="setting-item">
+    <span>Dark Mode</span>
+    <input type="checkbox" id="dark-mode-toggle">
+  </div>
+
+  <div class="setting-item">
+    <span>Change Font</span>
+    <button id="font-toggle">Default</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Font Size</span>
+    <button id="fontsize-toggle">Normal</button>
+  </div>
+</div>
+
+
+  <footer>
+  <div class="footer-top">
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="lessons.html">Lessons</a></li>
+        <li><a href="patterns.html">Patterns</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Export / Import</a></li>
+        <li><a href="#">Help</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Socials</h4>
+      <ul>
+        <li><a href="#">Youtube</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Discord</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <ul>
+        <li>Email: <a href="mailto:yourname@gmail.com">yourname@gmail.com</a></li>
+        <li>Phone: +64 123 456 789</li>
+      </ul>
+    </div>
+
+    <div class="footer-section newsletter">
+      <h4>Stay Updated</h4>
+      <p>Subscribe for updates and investment tips.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy" style="text-align: center;">© 2025 12digits — Built by Hazi & Co.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

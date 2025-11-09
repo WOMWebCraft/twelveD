@@ -1,0 +1,488 @@
+/* ---------------- BASE ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f8f8f8;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  background: #f7f7f7; /* Navbar background */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 4%;
+}
+
+.navbar .logo img {
+  height: 55px;
+}
+
+/* ---------------- NAV LINKS ---------------- */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background: #e0e0e0;
+  transform: translateY(-2px);
+  color: #000;
+}
+
+/* ---------------- HAMBURGER ---------------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 21px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 3px;
+  background: #111;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Toggle Hamburger Animation */
+.hamburger.toggle span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.toggle span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.toggle span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ---------------- SETTINGS ICON & PANEL ---------------- */
+.settings-icon {
+  font-size: 1.4rem;
+  cursor: pointer;
+  margin-left: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.settings-icon:hover {
+  transform: scale(1.2);
+}
+
+#settings-panel {
+  position: fixed;
+  top: 80px;
+  right: -300px;
+  width: 250px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  transition: right 0.3s ease;
+  z-index: 200;
+  color: #111;
+}
+
+#settings-panel.active {
+  right: 20px;
+}
+
+#settings-panel h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* ---------------- DARK MODE ---------------- */
+body.dark-mode {
+  background: #111;
+  color: #f1f1f1;
+}
+
+body.dark-mode header {
+  background: #222;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .nav-links li a {
+  color: #f1f1f1;
+}
+
+body.dark-mode .nav-links li a:hover {
+  background: #333;
+  color: #fff;
+}
+
+body.dark-mode .hero,
+body.dark-mode .add-investment,
+body.dark-mode .add-lesson,
+body.dark-mode .export-import,
+body.dark-mode .investment-list li,
+body.dark-mode .lesson-card,
+body.dark-mode .patterns canvas {
+  background: #1a1a1a;
+  color: #f1f1f1;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #222;
+  color: #fff;
+  border-color: #444;
+}
+
+body.dark-mode button {
+  background: #333;
+  color: #fff;
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 3%;
+  background: linear-gradient(135deg, #fff, #f5f5f5);
+}
+
+.hero h1 {
+  font-size: 3.8rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.hero h1 span {
+  color: #000;
+  border-bottom: 6px solid #000;
+  padding-bottom: 6px;
+}
+
+.hero p {
+  max-width: 700px;
+  color: #444;
+  font-size: 1.35rem;
+  margin-bottom: 3rem;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.buttons button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  margin: 0 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.buttons button:hover {
+  background: #111;
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* ---------------- DASHBOARD / LESSONS / PATTERNS ---------------- */
+.dashboard-main,
+.lessons-main,
+.export-import,
+.patterns-main {
+  padding: 3rem 4%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+}
+
+/* Forms & Export/Import */
+.add-investment,
+.add-lesson,
+.export-import {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.add-investment input,
+.add-lesson input,
+.add-lesson textarea,
+.export-import input[type="file"] {
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+  transition: all 0.25s ease;
+}
+
+.add-investment input:focus,
+.add-lesson input:focus,
+.add-lesson textarea:focus,
+.export-import input[type="file"]:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Buttons for forms */
+.add-investment button,
+.add-lesson button,
+.export-import button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.add-investment button:hover,
+.add-lesson button:hover,
+.export-import button:hover {
+  background: #111;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Investment & Lessons Cards */
+.investment-list,
+.lessons-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.investment-list li,
+.lesson-card {
+  background: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.investment-list li:hover,
+.lesson-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+}
+
+.investment-list li {
+  font-weight: 600;
+  text-align: center;
+}
+
+.lesson-card h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+}
+
+.lesson-card p {
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Patterns */
+.patterns canvas {
+  width: 100% !important;
+  max-width: 100%;
+  margin: 2rem 0;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  padding: 1rem;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  background: #111;
+  color: #fff;
+  font-size: 0.95rem;
+  margin-top: auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 4%;
+  border-bottom: 1px solid #333;
+}
+
+.footer-section h4 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-section ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-section a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.footer-section.newsletter p {
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+  color: #aaa;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  flex: 1;
+  min-width: 180px;
+}
+
+.newsletter-form button {
+  background: #fff;
+  color: #111;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Responsive Footer */
+@media (max-width: 992px) {
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: -100%;
+    background: #f7f7f7;
+    flex-direction: column;
+    width: 220px;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 99;
+  }
+
+  .nav-links.active {
+    right: 3%;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    position: relative;
+  }
+}
+
+@media (max-width: 576px) {
+  .nav-links {
+    width: 90%;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+}
+#settings-panel button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: #f0f0f0;
+  transition: all 0.25s ease;
+}
+
+#settings-panel button:hover {
+  background: #ddd;
+}
